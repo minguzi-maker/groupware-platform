@@ -34,6 +34,7 @@ import MyCalendarPage from './pages/attendance/MyCalendarPage'
 import LeavePage from './pages/attendance/LeavePage'
 import AdminCalendarPage from './pages/attendance/AdminCalendarPage'
 import HolidayPage from './pages/attendance/HolidayPage'
+import DashboardPage from './pages/dashboard/DashboardPage'
 
 import PrivacyPolicyPage from './pages/user/PrivacyPolicyPage'
 import TermsPage from './pages/user/TermsPage'
@@ -50,6 +51,7 @@ function SubdomainApp() {
       <AiDock>
       <main className="flex min-h-full flex-col">
         <Routes>
+          <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/hr/*" element={<Suspense fallback={<p role="status" className="p-4">인사 화면을 불러오는 중…</p>}><HrRoutes /></Suspense>} />
           <Route path="/payroll/*" element={<Suspense fallback={<p role="status" className="p-4">급여 화면을 불러오는 중…</p>}><PayrollRoutes /></Suspense>} />
           <Route path="/attendance" element={<AttendanceLayout />}>

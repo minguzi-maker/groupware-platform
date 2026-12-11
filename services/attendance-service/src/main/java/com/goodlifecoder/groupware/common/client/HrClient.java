@@ -43,6 +43,10 @@ public interface HrClient {
         return List.copyOf(all.values());
     }
 
+    /*직원 id 목록으로 한 번에 조회 (퇴사자 포함, 페이지 없음)*/
+    @GetExchange
+    EmpPage byIds(@RequestParam List<Long> ids);
+
 
     record Employee(Long id, String name, String departmentName, LocalDate hireDate,
                     LocalDate resignDate, String status) {
